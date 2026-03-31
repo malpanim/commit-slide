@@ -1,0 +1,19 @@
+# Task: 11-llm-evaluator.mmd
+# Description: Produce an independent quantitative rubric scoring system to govern end-products.
+
+graph TD
+    A[Generation Event: Final Script Created] --> B[Independent Evaluator Script Check];
+    B --> C[Apply Prompt Rubric: Score 1-10];
+    
+    C -- Assesses -- D[Accuracy of diff representation];
+    C -- Assesses -- E[Relevance to Ciklum internal guidelines];
+    C -- Assesses -- F[Clarity of talking points];
+    
+    D & E & F --> G{Calculate Cumulative Score Threshold};
+    
+    G -- Score >= 8 -- H[Approve: Return 'Success' status];
+    G -- Score < 8 -- I[Deny: Return 'Failure' with explanation notes];
+
+    subgraph Logging
+    G -- Must -- Record score telemetry for model evaluation over time;
+    end

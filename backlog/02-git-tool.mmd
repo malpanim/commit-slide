@@ -1,0 +1,16 @@
+# Task: 02-git-tool.mmd
+# Description: Custom-wrapped tool to retrieve diffs and commit messages.
+
+graph TD
+    A[Request: Feature Branch Diffs] --> B[Tool: GitPython Wrapper];
+    B --> C{Remote Check?};
+    C -- Yes -- D[Clone/Fetch Repository Metadata];
+    C -- No -- E[Analyze Local Repository];
+    D & E --> F[Extract File Changes];
+    F --> G[Retrieve Commit History for Branch];
+    G --> H[Final Structured Diff Data];
+
+    subgraph Core Features
+    F -- Comparison -- Branch vs Main/Development;
+    G -- Context -- Commit message text and author information;
+    end

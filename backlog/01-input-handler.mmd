@@ -1,0 +1,15 @@
+# Task: 01-input-handler.mmd
+# Description: Define the standard input interface for the agent.
+
+graph TD
+    A[User Input Form] --> B{Schema Validation};
+    B --> C[Assign: Git Repo URL];
+    B --> D[Assign: Feature Branch Name];
+    B --> E[Assign: Manual Context Data];
+    C & D & E --> F[Input Object for Orchestrator];
+
+    subgraph Details
+    B -- Must include -- Git URL;
+    B -- Must include -- Branch;
+    B -- Optional -- Feature requirements, Jira descriptions, or PR context text;
+    end

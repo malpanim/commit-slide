@@ -1,0 +1,16 @@
+# Task: 04-reasoning-prompts.mmd
+# Description: Design the system and core prompts for comparison and evaluation.
+
+graph TD
+    A[Construct: Base Agent Prompt] --> B[Integration: Add RAG Context];
+    B --> C[Add: User Provided Feature Description];
+    C --> D[Add: Git Diff Data];
+    D --> E{Prompt Loop Testing};
+    E -- If Pass -- F[Final Reasoning Prompt Design];
+    E -- If Fail -- G[Refine: Task Relevance vs. Creativity];
+
+    subgraph Prompt Requirements
+    B -- Must cover -- Standards vs Implementation;
+    C -- Must cover -- Future Readiness Assessment;
+    D -- Must cover -- Fix-Quality & Impact Analysis;
+    end

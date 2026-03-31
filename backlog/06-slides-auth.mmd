@@ -1,0 +1,13 @@
+# Task: 06-slides-auth.mmd
+# Description: Connect to Google Slides API and handle authentication.
+
+graph TD
+    A[Setup: Google Cloud Project] --> B[Enable: Google Slides API];
+    B --> C[Configure: OAuth / Service Account Credentials];
+    C --> D[Initialize: Local API Client Library];
+    D --> E[Test: Connection / Creation of Empty Slide Deck];
+
+    subgraph Authentication
+    C -- Token -- Manage refreshed credentials;
+    E -- Success -- Document API reachability;
+    end

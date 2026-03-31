@@ -1,0 +1,18 @@
+# Task: 08-rag-pipeline-upgrade.mmd
+# Description: Transition mock RAG to robust vector database embeddings.
+
+graph TD
+    A[Source Context: Coding Standards] --> B[Embedding Model: Vertex AI / Gemini];
+    B --> C[Generate: Semantic Vector Data];
+    C --> D[System: Upsert into Vector Database e.g., ChromaDB];
+    
+    E[Agent Request: Code Standard Query] --> F[Embedding Model: Vertex AI / Gemini];
+    F --> G[Generate: Query Vector];
+    G --> H[Vector Database: Mathematical Similarity Search];
+    H --> I[Retrieve: Top-K Relevant Document Chunks];
+    I --> J[Inject into Orchestrator Context Prompt];
+
+    subgraph Infrastructure
+    B -- Must handle -- Markdown and raw text formats;
+    H -- Must achieve -- High retrieval accuracy;
+    end

@@ -1,0 +1,13 @@
+# Task: 07-slide-rendering.mmd
+# Description: Map structured presentation scripts into actual Google Slides.
+
+graph TD
+    A[Source: JSON/Markdown Script] --> B[Template: Map Section to Slide];
+    B --> C[Process: Map Section Details to Fields];
+    C --> D[System: Build Slides with Presentation API];
+    D --> E[Final Result: Google Slide Presentation URL];
+
+    subgraph Rendering
+    C -- Content -- Titles and Bulleted Talking Points;
+    D -- Includes -- Formatting and text field alignment;
+    end

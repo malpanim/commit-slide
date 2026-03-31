@@ -1,0 +1,19 @@
+# Task: 10-dynamic-tool-calling.mmd
+# Description: Migrate static Node.js orchestrator pipeline to autonomous Gemini function calling.
+
+graph TD
+    A[LLM Agent Initialization] --> B{Determine Immediate Needs};
+    
+    B -- Requires Code Diff -- C[Function Call: getBranchDiff];
+    C --> D[Local System: Execute Native Git Tools];
+    D --> E[Return Diff Data to Agent Context];
+    E --> B;
+    
+    B -- Sufficient Context Built -- F[Function Call: renderPresentation];
+    F --> G[Local System: Initialize Google Slides APIs];
+    G --> H[Return Finished Deck URL];
+
+    subgraph Autonomy
+    C -- Tool Schema -- Expose git-wrapper parameters explicitly to Gemini;
+    F -- Tool Schema -- Define strictly expected JSON structure input requirements;
+    end

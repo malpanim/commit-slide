@@ -1,0 +1,14 @@
+# Task: 03-rag-setup.mmd
+# Description: Initialize knowledge store with internal standards and presentation templates.
+
+graph TD
+    A[Source: Ciklum Standards & Slide Templates] --> B[Convert: Markdown/PDF/Doc];
+    B --> C[Process: Chunking and Embedding];
+    C --> D[System: Create Vector Database];
+    D --> E[Internal: Manage Internal Index];
+
+    subgraph Content
+    A -- Includes -- Logging standards, Naming conventions;
+    A -- Includes -- Test coverage requirements;
+    A -- Includes -- Successful presentation outlines;
+    end

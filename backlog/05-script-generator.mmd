@@ -1,0 +1,16 @@
+# Task: 05-script-generator.mmd
+# Description: Map agent reasoning to structured Presentation/JSON script format.
+
+graph TD
+    A[Agent Analysis Data] --> B[Map: Script Structure JSON];
+    B --> C[Section: Intro & Problem Statement];
+    B --> D[Section: Feature Relevance];
+    B --> E[Section: Best Practice Compliance];
+    B --> F[Section: Future Readiness];
+    C & D & E & F --> G[Final Structured Presentation Script];
+
+    subgraph Requirements
+    B -- Must include -- Bulleted talking points;
+    B -- Must include -- Slide titles;
+    B -- Must include -- References to changed files;
+    end

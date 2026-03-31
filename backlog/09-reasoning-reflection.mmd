@@ -1,0 +1,17 @@
+# Task: 09-reasoning-reflection.mmd
+# Description: Introduce recursive self-correction hooks validating JSON output quality.
+
+graph TD
+    A[Initial State: Draft JSON Generated] --> B[Critique Prompt: Evaluate Draft vs Original Code/Context];
+    B --> C{Judge Core Reasoning};
+    C -- High Quality & accurate format -- D[Accept: Pass JSON to Slide Renderer];
+    C -- Hallucination or Poor Fix-Impact Details -- E[Reject: Identify Specific Weaknesses];
+    
+    E --> F[Inject Feedback into Secondary LLM Call];
+    F --> G[Regenerate: Corrected JSON Output];
+    G --> B;
+
+    subgraph Feedback Loop
+    C -- Must ensure -- No false technical claims exist;
+    E -- Must enforce -- Maximum 3 retry attempts to prevent infinite loops;
+    end

@@ -1,0 +1,52 @@
+graph LR
+    subgraph "Autonomous Feature Presentation Pipeline"
+    
+        %% PHASE 1: INTELLIGENT DISCOVERY
+        DISCOVERY[1. Smart Repo Crawler] -- "Git Diff & History Statistics" --> REASONING
+        
+        %% PHASE 2: CONTEXTUAL REASONING
+        REASONING[2. RAG & Gemini Reasoning Core] -- "Semantic Vector Lookup & LLM Synthesis" --> REFLECTION
+        
+        %% PHASE 3: AUTONOMOUS DRAFTING
+        REFLECTION[3. Self-Reflection & Multi-Attempt Loop] -- "Iterative Tool-Calling & Context Revision" --> PERSISTENCE1
+        
+        %% PHASE 4: LOCAL ARCHIVING (NOVELTY)
+        PERSISTENCE1[4. Multi-Format Persistence Layer] -- "Immediate Local Archive: JSON, Markdown" --> JUDGE
+        
+        %% PHASE 5: QUALITY GATE
+        JUDGE[5. Independent LLM-as-a-Judge Gate] -- "Quantitative Scoring (Standards Enforcement)" --> PERSISTENCE2
+        
+        %% PHASE 6: AUTH & RENDER
+        PERSISTENCE2[6. Secure Rendering Engine] -- "OAuth Session Caching & Google Slides API" --> OUTPUT
+        
+        %% FINAL OUTPUT
+        OUTPUT((7. Professional Feature Slide Deck))
+        
+    end
+
+    %% TECH NOVELTY LABELS (Annotations)
+    subgraph "Tech Novelties & Resilience Features"
+    RAG_TAG[RAG Context Retrieval]
+    ARCHIVE_TAG[Local Script Persistence]
+    JUDGE_TAG[Autonomous Quality Gate]
+    OAUTH_TAG[OAuth Token Caching]
+    RENDER_TAG[Layout Optimization]
+    end
+
+    REASONING -.-> RAG_TAG
+    PERSISTENCE1 -.-> ARCHIVE1[history/presentation.md]
+    PERSISTENCE1 -.-> ARCHIVE2[history/draft_script.json]
+    JUDGE -.-> JUDGE_TAG
+    PERSISTENCE2 -.-> OAUTH_TAG
+    PERSISTENCE2 -.-> RENDER_TAG
+    
+    %% Styling
+    classDef novelty fill:#e1f5fe,stroke:#01579b,stroke-width:2px,stroke-dasharray: 5 5;
+    classDef core fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef gate fill:#fff9c4,stroke:#fbc02d,stroke-width:2px;
+    classDef output fill:#f1f8e9,stroke:#33691e,stroke-width:3px;
+    
+    class REASONING,REFLECTION,DISCOVERY,PERSISTENCE1,PERSISTENCE2 core;
+    class JUDGE gate;
+    class OUTPUT output;
+    class RAG_TAG,ARCHIVE_TAG,JUDGE_TAG,OAUTH_TAG,RENDER_TAG,ARCHIVE1,ARCHIVE2 novelty;

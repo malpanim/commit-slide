@@ -1,0 +1,86 @@
+Automated Feature Presentation Agent: High-Level Design
+
+The following diagram illustrates the primary workflow, from user input (a Git feature branch) to the final generated presentation script.
+graph TD
+    A[User Input: Git Repo URL + Feature Branch + Optional Context] --> B{Agentic System Orchestrator};
+
+    subgraph Core Agentic Workflow
+        B --> C{Tool Call: Git Repository Access};
+        C --> D[Retrieve Code Changes / Diff];
+        B --> E{RAG Call: Retrieve Ciklum Standards & Templates};
+        E --> F[Ciklum Coding Standards, Best Practices, Slide Templates];
+        
+        D & F --> G[Reasoning Engine: Compare Changes to Standards];
+        G --> H{Reflection/Self-Correction};
+        H -- If successful --> I[Generate Presentation Script/Outline];
+        H -- If failure (e.g., missing code context) --> C;
+    end
+
+    I --> J[Output: Structured Script/JSON Data];
+    J --> K{Renderer: Google Slides API Integration};
+    K --> L[Developer Reviews & Finalizes Google Slides Presentation];
+Architecture Decision Records (ADRs)
+
+These decisions solidify the core technical components and strategies for the agent's development.
+
+ADR 001: Tooling for Code Access
+
+Status: Accepted
+
+Context: The agent must reliably access and analyze code changes within a specified Git feature branch (e.g., feature/login-fix). This requires reading diffs, file contents, and commit messages.
+
+Decision: We will use a custom-wrapped tool utilizing Python's GitPython library or a similar internal API access mechanism.
+
+Consequences:
+Positive: Provides deep, granular access to repository data (diffs, commit history, file status), essential for a high-quality analysis of fix-quality and future readiness.
+Negative: Requires handling authentication/access tokens securely if the repository is private. The tool needs robust error handling for network/access failures.
+
+ADR 002: RAG Knowledge Base Content
+
+Status: Accepted
+
+Context: The agent's reasoning must be grounded in specific Ciklum context, assessing best practices followed, relevance, and future readiness against established standards.
+
+Decision: The RAG knowledge base will be seeded with two primary document types:
+Ciklum/Team Coding Standards: Documents defining quality metrics (logging, testing, documentation requirements).
+Presentation Templates: Outlines or structure definitions for successful internal presentations (e.g., mandatory sections for "Architecture" or "Impact").
+
+Consequences:
+Positive: Ensures the agent's output is consistently aligned with Ciklum’s internal quality benchmarks, fulfilling the Relevance and Creativity evaluation criteria.
+Negative: Requires initial manual effort to curate and maintain the contextual documents (Data Preparation and Contextualization step).
+
+ADR 003: Presentation Output Format
+
+Status: Accepted
+
+Context: The final output needs to be a usable, structured asset (script/outline) that a developer can quickly turn into a presentation or video.
+
+Decision: The agent will generate a Structured Markdown/JSON output. This format will explicitly define sections (e.g., "Intro," "Best Practices Analysis," "Fix Quality Score," "Extensibility/Future Readiness") with bulleted talking points for each.
+
+Consequences:
+Positive: The structured output provides clear separation of concerns, making it easy for a presentation-generation tool (or the developer) to map the content directly onto slides.
+Negative: Requires the final LLM prompt to be highly specific in its instruction to adhere to the rigid Markdown/JSON structure.
+
+ADR 004: Context Aggregation
+
+Status: Accepted
+
+Context: The agent needs to understand the "why" behind code changes (e.g., Jira issue details, PR descriptions) to effectively present the feature.
+
+Decision: Context will be provided manually by the user as input alongside the Git repository information. No automated issue tracker or external tool integration (Jira/GitHub PRs) will be implemented at this time to keep the initial scope focused.
+
+Consequences:
+Positive: Simplifies the system architecture and reduces dependencies on external APIs and authentication overhead.
+Negative: Requires the developer to manually gather and input context, which slightly reduces the level of automation.
+
+ADR 005: Downstream Asset Rendering
+
+Status: Accepted
+
+Context: The structured presentation content (JSON/Markdown) needs to be converted into a shareable and editable format, such as slides, for final presentation or video recording.
+
+Decision: The final artifact rendering will be built on top of the Google Slides API to convert structured data into a final presentation.
+
+Consequences:
+Positive: Provides developers with a highly editable, familiar, and collaborative final format (Google Slides) rather than a static read-only output.
+Negative: Introduces a dependency on Google Workspace APIs, requiring authentication configuration and handling of rate limits or API constraints.

@@ -1,0 +1,7 @@
+node_modules/
+package-lock.json
+res/
+.env
+*.log
+test_output.txt
+check_models.js
